@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+
+{% block latest_articles %}
+<section id="home">
+    <small> A living<a href="#footer">*</a> notebook of <em>Ramblings, Sketches, Thought Experiments</em>, and <em>Ideas</em> about the <b>Fabric of the
+        Universe</b> </small>
+      <hr>
+      
+    {% for post in latest_articles %}
+        <article>
+          <h2 class="postLink"> <a href="articles/{{post.link}}.html">{{post.title}}</a> <time datetime="{{post.date}}">{{post.date}}</time></h2>
+            {% if 'frontpage' in post and post.frontpage != "" %}
+              <figure>
+                <a href="articles/{{post.link}}.html">
+                  <img class="invertable" src="media/{{post.frontpage}}" alt="" loading="lazy" width="500" height="500"/>
+                </a>
+                <figcaption>{{post.caption}}</figcaption>
+              </figure>
+            {% endif %}
+          {{post.short_text}}
+        </article>
+    {% endfor %}
+    <br>
+    <a href="articles.html">More Articles &gt;&gt;</a>
+</section>
+{% endblock %}

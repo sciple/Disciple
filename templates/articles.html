@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block articles_list %}
+<section id="articles">
+  <ul>
+    {% for post in articles_list %}
+      <li><a href="articles/{{post.link}}.html">{{post.title}}</a> | <small>{{post.date}}</small></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

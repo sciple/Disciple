@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block article_page %}
+    <section>
+        
+        <article>
+            <h2>{{page_title}}</h2>
+            <small>{{date}} | </small>
+            {% if tags != "" %}
+                <small>tags :</small> 
+                <small id="tags">{{tags}}</small>
+            {% endif %}
+            {% if front_image != "" %}
+                <figure>
+                <img class="invertable" src="../media/{{front_image}}" alt="" loading="lazy" max-width="800" height="500"/>
+                    {% if caption != "" %}
+                        <figcaption>{{caption}}</figcaption>
+                    {% endif %}
+                </figure>
+            {% endif %}
+            {{text}}
+        </article>
+        <br>
+        <a href="../index.html"> &lt; Back</a> | 
+        <a href="../articles.html">More articles &gt;</a>
+    </section>
+{% endblock %}
