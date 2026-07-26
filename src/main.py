@@ -22,40 +22,40 @@ def cleanup_directory(directory, extension):
                         os.remove(os.path.join(root, current_file))
 
 #----------------------------------------------------
-# functions to build pages in the 'production' folder
+# functions to build pages in the 'docs' folder
 #----------------------------------------------------
 def build_home(template_to_load,file_name,page_title,description,social_media_title,social_media_img,keywords=None,latest_articles=[]):
     html = ENV.get_template(template_to_load)
     formatted_html = html.render(page_title=page_title,description=description,social_media_title=social_media_title,social_media_img=social_media_img,keywords=keywords,latest_articles=latest_articles)
-    html_out = open("../production/" + file_name + ".html","w",encoding="utf-8")
+    html_out = open("../docs/" + file_name + ".html","w",encoding="utf-8")
     html_out.write(formatted_html)
     html_out.close()
 
 def build_about(template_to_load,file_name,page_title,description,social_media_title,social_media_img,keywords=None):
     html = ENV.get_template(template_to_load)
     formatted_html = html.render(page_title=page_title,description=description,social_media_title=social_media_title,social_media_img=social_media_img,keywords=keywords)
-    html_out = open("../production/" + file_name + ".html","w",encoding="utf-8")
+    html_out = open("../docs/" + file_name + ".html","w",encoding="utf-8")
     html_out.write(formatted_html)
     html_out.close()
 
 def build_CV(template_to_load,file_name,page_title,description,social_media_title,social_media_img,keywords=None):
     html = ENV.get_template(template_to_load)
     formatted_html = html.render(page_title=page_title,description=description,social_media_title=social_media_title,social_media_img=social_media_img,keywords=keywords)
-    html_out = open("../production/" + file_name + ".html","w",encoding="utf-8")
+    html_out = open("../docs/" + file_name + ".html","w",encoding="utf-8")
     html_out.write(formatted_html)
     html_out.close()
 
 def build_articles(template_to_load, file_name, page_title, description, social_media_title, social_media_img, keywords=None, articles_list=[]):
     html = ENV.get_template(template_to_load)
     formatted_html = html.render(page_title=page_title,description=description, social_media_title=social_media_title, social_media_img=social_media_img, keywords=keywords, articles_list=articles_list)
-    html_out = open("../production/" + file_name + ".html","w",encoding="utf-8")
+    html_out = open("../docs/" + file_name + ".html","w",encoding="utf-8")
     html_out.write(formatted_html)
     html_out.close()
 
 def build_article_page(template_to_load, file_name, page_title, description, social_media_title, social_media_img, text, front_image, caption, date, tags=None, relative_path="../"):
     html = ENV.get_template(template_to_load)
     formatted_html = html.render(page_title=page_title, description=description, social_media_title=social_media_title, social_media_img=social_media_img, tags=tags, date=date, text=text, relative_path=relative_path, front_image=front_image, caption=caption)
-    html_out = open("../production/articles/" + file_name + ".html","w",encoding="utf-8")
+    html_out = open("../docs/articles/" + file_name + ".html","w",encoding="utf-8")
     html_out.write(formatted_html)
     html_out.close()
 
@@ -64,7 +64,7 @@ def build_article_page(template_to_load, file_name, page_title, description, soc
 def four_o_four_page(template_to_load, page_title):
     html = ENV.get_template(template_to_load)
     formatted_html = html.render(page_title=page_title)
-    html_out = open("../production/404.html", "w", encoding="utf-8")
+    html_out = open("../docs/404.html", "w", encoding="utf-8")
     html_out.write(formatted_html)
     html_out.close()
 
@@ -105,13 +105,13 @@ def parse_text_to_mathjax(line_in):
 
 
 
-os.path.join("..","production")
+os.path.join("..","docs")
 
-cleanup_directory('../production/', ['html'])
-cleanup_directory('../production/media/', ['png', 'jpg', 'gif'])
+cleanup_directory('../docs/', ['html'])
+cleanup_directory('../docs/media/', ['png', 'jpg', 'gif'])
 
-# copy the media folder to the production folder
-shutil.copytree('../content/media', '../production/media',dirs_exist_ok=True)
+# copy the media folder to the docs folder
+shutil.copytree('../content/media', '../docs/media',dirs_exist_ok=True)
 
 four_o_four_page(template_to_load="404.html", page_title="404")
 

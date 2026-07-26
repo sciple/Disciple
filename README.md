@@ -7,14 +7,16 @@ dark-mode-aware design.
 ## How It Works
 
 The generator reads Markdown files from `content/articles/`, processes their
-metadata and content, and renders a complete HTML site into `production/` using
-Jinja2 templates.
+metadata and content, and renders a complete HTML site into `docs/` using
+Jinja2 templates. Only `docs/` is served publicly (as the GitHub Pages
+site) — everything else in this repo is source material for local
+development.
 
 Build steps (executed in order):
-1. Clean old `.html` files from `production/` and images from `production/media/`
-2. Copy `content/media/` assets into `production/media/`
+1. Clean old `.html` files from `docs/` and images from `docs/media/`
+2. Copy `content/media/` assets into `docs/media/`
 3. Render static pages: 404, home, about, CV, and articles list
-4. Render one HTML page per Markdown article into `production/articles/`
+4. Render one HTML page per Markdown article into `docs/articles/`
 
 ## Project Structure
 
@@ -33,7 +35,7 @@ ramblings-website/
 │   ├── about.html
 │   ├── 404.html
 │   └── leonardo_restivo_cv.html
-└── production/         # Generated output (do not edit manually)
+└── docs/               # Generated output (do not edit manually) — served by GitHub Pages
 ```
 
 ## Installation
@@ -61,9 +63,21 @@ On success you'll see:
 >>> All articles successfully updated! <<<
 ```
 
-The generated site is in `production/`. Open `production/index.html` in a
-browser to preview it locally, or deploy the `production/` folder to any
-static hosting service (GitHub Pages, Netlify, etc.).
+The generated site is in `docs/`. Open `docs/index.html` in a
+browser to preview it locally.
+
+### Deploying to GitHub Pages
+
+This repo is set up to serve the site straight from the `docs/` folder:
+
+1. Push `main` (including the generated `docs/` folder) to GitHub.
+2. In the repo, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
+4. Set **Branch** to `main` and the folder to **`/docs`**, then save.
+5. The site will be published at `https://<username>.github.io/<repo-name>/`.
+
+Whenever you change an article or template, re-run the build (`cd src &&
+python main.py`), commit the updated `docs/` output, and push.
 
 ## Writing Articles
 
@@ -104,19 +118,19 @@ The output filename is derived from the lowercased, punctuation-stripped,
 underscore-joined title. Example:
 
 ```
-"How it All Started" → production/articles/how_it_all_started.html
+"How it All Started" → docs/articles/how_it_all_started.html
 ```
 
 ## Pages Generated
 
 | Output file                           | Template                      | Description               |
 |---------------------------------------|-------------------------------|---------------------------|
-| `production/index.html`               | `home.html`                   | Homepage, last 5 articles |
-| `production/about.html`               | `about.html`                  | About page                |
-| `production/articles.html`            | `articles.html`               | Full article list         |
-| `production/leonardo_restivo_cv.html` | `leonardo_restivo_cv.html`    | CV / résumé               |
-| `production/404.html`                 | `404.html`                    | Error page                |
-| `production/articles/*.html`          | `article_page.html`           | One page per article      |
+| `docs/index.html`               | `home.html`                   | Homepage, last 5 articles |
+| `docs/about.html`               | `about.html`                  | About page                |
+| `docs/articles.html`            | `articles.html`               | Full article list         |
+| `docs/leonardo_restivo_cv.html` | `leonardo_restivo_cv.html`    | CV / résumé               |
+| `docs/404.html`                 | `404.html`                    | Error page                |
+| `docs/articles/*.html`          | `article_page.html`           | One page per article      |
 
 ## Features
 

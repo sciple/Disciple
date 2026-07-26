@@ -9,7 +9,7 @@
 
 We're using the same technique of the previous post in which we showed that linear functions are injective. Again, all this is overkill, but I love exploring these avenues.
 
-We are using this statement saying that if the output of a function on two numbers is equivalent, then the two numbers must be different. With some rearrangements (see this <a href="https://di.sciple.org/articles/all_linear_functions_are_injective_proof_by_contradiction_geometrical.html">previous post</a>)
+We are using this statement saying that if the output of a function on two numbers is equivalent, then the two numbers must be different. With some rearrangements (see this <a href="all_linear_functions_are_injective_proof_by_contradiction_geometrical.html">previous post</a>)
 $$(f(a) = f(b)) \land (a \not = b) \tag{1}$$
 
 the question is whether $(1)$ is true for the function $f(x) = x^2$.
