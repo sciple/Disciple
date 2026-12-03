@@ -2,6 +2,7 @@
 
 import os
 import glob
+import re
 import shutil
 from jinja2 import Template, Environment, FileSystemLoader
 # import time
@@ -80,6 +81,15 @@ def clean_string(string_in):
     return string_in
 
 
+def escape_math(tex):
+    """
+    Make TeX safe inside HTML: escape < and >, and & unless it already
+    starts an HTML entity (articles use entities such as &and; or &#8899;).
+    """
+    tex = re.sub(r"&(?!#?\w+;)", "&amp;", tex)
+    return tex.replace("<", "&lt;").replace(">", "&gt;")
+
+
 def parse_text_to_mathjax(line_in):
     """
     Works on lines of text
@@ -96,7 +106,7 @@ def parse_text_to_mathjax(line_in):
         for i,s in enumerate(tmp):
             if i % 2 != 0:
                 # line += '<code>' + s + '</code>'
-                line_out += '\(' + s + '\)'
+                line_out += '\\(' + escape_math(s) + '\\)'
             else:
                 line_out += s
 
@@ -139,7 +149,20 @@ for file_path in glob.glob(os.path.join("..","content","articles","*.md")):
     # Only build to production post types that are not DRAFTS
     if post['type'] != 'draft':
 
+        math_block = None  # lines of an open multi-line $$ ... $$ block
         for line in dump:
+            # Multi-line display math: collect everything between an opening
+            # and a closing $$ into one element, so MathJax sees it whole.
+            if math_block is not None:
+                math_block.append(line)
+                if line.endswith("$$"):
+                    post["text"] += '<div class="math">' + escape_math("\n".join(math_block)) + "</div>"
+                    math_block = None
+                continue
+            if line.startswith("$$") and (line == "$$" or not line.endswith("$$")):
+                math_block = [line]
+                continue
+
             if "# " in line:
                 post['title'] = line.strip('#').title()
             elif '+date' in line:
@@ -155,7 +178,7 @@ for file_path in glob.glob(os.path.join("..","content","articles","*.md")):
                 tmp = line.split('![](../media/')[1].strip(')')
                 post["frontpage"] = tmp
             elif "$$" in line:
-                post["text"] += "<p>" + line + "</p>"
+                post["text"] += "<p>" + escape_math(line) + "</p>"
             elif "$" in line:
                 line = parse_text_to_mathjax(line)
                 print(line)
